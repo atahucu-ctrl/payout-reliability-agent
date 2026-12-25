@@ -2,7 +2,7 @@
 
 Deadline submit: **7 Jan 2027, 23:59 IST**. Tim: Vinonimous (terdaftar 20 Des 2026).
 Semua field di bawah draft siap tempel; yang bertanda `{{PLACEHOLDER}}` belum ada
-dan harus dibuat di langkah terpisah (repo publik, hosting demo, video, FI key).
+dan harus dibuat di langkah terpisah (hosting demo interaktif, video, TraceAI).
 
 ## Track
 Form Geek Room (terverifikasi 23 Des 2026): **AI Reliability & Observability**
@@ -48,15 +48,20 @@ numeric hallucination rate 0. A simulated rogue explainer that invents a
 figure is caught, blocked, and regenerated — demonstrable live in the demo.
 
 ## Future AGI usage
-- Evaluate: faithfulness eval adapter (`evaluate("faithfulness", output,
-  context=verdict)`) via the official Python SDK bridge — activates with
-  `FI_API_KEY`/`FI_SECRET_KEY`. {{PLACEHOLDER: screenshot eval Future AGI asli}}
+- Evaluate: real Future AGI groundedness eval with `turing_flash` recorded
+  25 Dec 2026 in workspace Vinonimous — 1 run, Passed, score 1.00, pass
+  rate 100%. The explanation was checked against the deterministic ledger
+  context (expected/recorded 1750.50 USDC, difference 0.00 USDC).
+- Evaluate adapter: faithfulness eval adapter (`evaluate("faithfulness",
+  output, context=verdict)`) via the official Python SDK bridge — activates
+  with `FI_API_KEY`/`FI_SECRET_KEY`.
 - Guard: deterministic claim guard (live, measured above).
 - Observe: span-shaped trace JSON per run; TraceAI export wiring documented
   in README. {{PLACEHOLDER: screenshot TraceAI asli}}
 
 ## Links
-- Repo (publik): {{PLACEHOLDER: URL GitHub publik — belum dibuat}}
+- Repo (publik): https://github.com/atahucu-ctrl/payout-reliability-agent
+- Future AGI eval page: https://atahucu-ctrl.github.io/payout-reliability-agent/future-agi-eval.html
 - Live demo: {{PLACEHOLDER: URL demo hosting — lokal: npm start, port 4173}}
 - Video (≤3 menit): {{PLACEHOLDER: URL video — belum direkam}}
 - Slides (opsional): {{PLACEHOLDER: opsional}}
@@ -65,9 +70,10 @@ figure is caught, blocked, and regenerated — demonstrable live in the demo.
 Node ≥ 18, zero dependencies: `npm test`, `npm run eval`, `npm start`.
 
 ## Checklist sebelum submit
-- [ ] Repo publik dibuat + README final (angka eval terbaru)
+- [x] Repo publik dibuat + README angka eval terbaru
 - [ ] Demo live ter-hosting + link terverifikasi dibuka
 - [ ] Video ≤3 menit: problem → demo messy sample → rogue guard → eval angka
-- [ ] FI key asli: eval faithfulness + TraceAI screenshot masuk README/demo
+- [x] FI key asli: groundedness eval Passed score 1.00 masuk README
+- [ ] TraceAI screenshot masuk README/demo
 - [ ] Cek ulang jalur submit sampai langkah final, jangan duplikat entry
 - [ ] Submit sebelum 7 Jan 2027 23:59 IST (jangan hari terakhir)

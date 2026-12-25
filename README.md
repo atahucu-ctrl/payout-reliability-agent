@@ -78,8 +78,9 @@ ledger JSON ──> auditor.js ──> verdict (BigInt, exact diff, anomalies)
 |---|---|
 | Deterministic claim guard + local eval harness (numeric hallucination rate) | **Live now, no key needed** |
 | Local span-shaped trace JSON per run | **Live now** |
+| Future AGI groundedness eval (`turing_flash`) | **Live proof recorded 25 Dec 2026:** 1 run, **Passed**, score **1.00**, pass rate **100%** in workspace Vinonimous. The browser form at `docs/future-agi-eval.html` sends the key pair directly from the user's browser to Future AGI and stores nothing. |
 | Future AGI `evaluate("faithfulness", output, context)` via official Python SDK | **Adapter ready** (`src/futureagi.js` + `integrations/futureagi_eval.py`); runs automatically when `FI_API_KEY` + `FI_SECRET_KEY` are set, otherwise the pipeline reports `mode: "offline"` and never fails |
-| TraceAI span export | **Documented, not yet wired** (needs Future AGI key) |
+| TraceAI span export | **Documented, not yet wired** |
 
 Enable the real eval:
 
@@ -160,18 +161,19 @@ claim about specific competitors. Against the judging rubric
 (real problem 25 / works live 25 / doesn't hallucinate 25 / agent design 25 /
 tracing+evals bonus +10), the wedge is a *measured* hallucination rate (0
 over 199 checked numbers) on a real payments problem, instead of a generic
-chat demo. Remaining gaps before submit: public repo, hosted live demo,
-≤3-minute video, and a real Future AGI key to turn the eval/TraceAI adapters
-from ready to live screenshots.
+chat demo. The public repo and a real Future AGI groundedness run are now
+live. Remaining gaps before submit: hosted interactive demo, ≤3-minute
+video, and TraceAI screenshot.
 
 ## Submission checklist (Geek Room)
 
 - [x] Track 01 chosen, problem statement drafted (see `SUBMIT-PAYLOAD.md`)
 - [x] Working agent, local demo, tests, eval results, trace sample
-- [ ] Public GitHub repo + this README — **placeholder, not created yet**
+- [x] Public GitHub repo + this README — https://github.com/atahucu-ctrl/payout-reliability-agent
 - [ ] Hosted live demo link — **placeholder**
 - [ ] Video ≤ 3 min — **placeholder**
-- [ ] Future AGI key wired (eval + TraceAI screenshots) — **placeholder**
+- [x] Future AGI groundedness eval live — Passed, score 1.00, 25 Dec 2026
+- [ ] TraceAI screenshot — **placeholder**
 - [ ] Submit before 7 Jan 2027, 23:59 IST (do not wait for the last day)
 
 ## Layout
