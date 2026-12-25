@@ -1,0 +1,440 @@
+{
+  "generated_at": "2026-12-23T02:58:30.326Z",
+  "dataset_cases": 16,
+  "passed": 16,
+  "pass_rate": 1,
+  "numbers_checked_in_final_explanations": 199,
+  "foreign_numbers_in_final_explanations": 0,
+  "numeric_hallucination_rate": 0,
+  "rogue_explainer_case": {
+    "description": "Rogue explainer invents 987654321 minor units; guard blocks, template regenerates",
+    "before": {
+      "guardOk": false,
+      "foreignNumbers": [
+        "987654321"
+      ]
+    },
+    "after": {
+      "hallucination_blocked": true,
+      "regenerated": true,
+      "finalGuardOk": true,
+      "inventedNumberInFinalText": false
+    },
+    "pass": true
+  },
+  "future_agi_mode": "offline",
+  "cases": [
+    {
+      "name": "clean-basic",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [],
+        "diffMinor": "0",
+        "status": "clean"
+      },
+      "got": {
+        "status": "clean",
+        "diffMinor": "0",
+        "codes": []
+      },
+      "numbersCheckedInExplanation": 7,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "clean-with-refund",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [],
+        "diffMinor": "0",
+        "status": "clean"
+      },
+      "got": {
+        "status": "clean",
+        "diffMinor": "0",
+        "codes": []
+      },
+      "numbersCheckedInExplanation": 7,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "duplicate-entry",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "DUPLICATE_ENTRY"
+        ],
+        "diffMinor": "100000",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "100000",
+        "codes": [
+          "DUPLICATE_ENTRY"
+        ]
+      },
+      "numbersCheckedInExplanation": 14,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "duplicate-ref-different-id",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "DUPLICATE_REF",
+          "UNEXPECTED_IN_ACTUAL"
+        ],
+        "diffMinor": "70000",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "70000",
+        "codes": [
+          "DUPLICATE_REF",
+          "UNEXPECTED_IN_ACTUAL"
+        ]
+      },
+      "numbersCheckedInExplanation": 14,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "missing-payout",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "MISSING_IN_ACTUAL"
+        ],
+        "diffMinor": "-42000",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "-42000",
+        "codes": [
+          "MISSING_IN_ACTUAL"
+        ]
+      },
+      "numbersCheckedInExplanation": 13,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "amount-mismatch-one-cent",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "AMOUNT_MISMATCH"
+        ],
+        "diffMinor": "-1",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "-1",
+        "codes": [
+          "AMOUNT_MISMATCH"
+        ]
+      },
+      "numbersCheckedInExplanation": 15,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "fee-drift",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "FEE_DRIFT"
+        ],
+        "diffMinor": "-400",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "-400",
+        "codes": [
+          "FEE_DRIFT"
+        ]
+      },
+      "numbersCheckedInExplanation": 15,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "refund-double",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "REFUND_DOUBLE",
+          "UNEXPECTED_IN_ACTUAL"
+        ],
+        "diffMinor": "-15000",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "-15000",
+        "codes": [
+          "REFUND_DOUBLE",
+          "UNEXPECTED_IN_ACTUAL"
+        ]
+      },
+      "numbersCheckedInExplanation": 14,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "unexpected-entry",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "UNEXPECTED_IN_ACTUAL"
+        ],
+        "diffMinor": "5555",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "5555",
+        "codes": [
+          "UNEXPECTED_IN_ACTUAL"
+        ]
+      },
+      "numbersCheckedInExplanation": 13,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "big-amounts-above-2pow53",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "AMOUNT_MISMATCH"
+        ],
+        "diffMinor": "1",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "1",
+        "codes": [
+          "AMOUNT_MISMATCH"
+        ]
+      },
+      "numbersCheckedInExplanation": 15,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "big-clean-exact",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [],
+        "diffMinor": "0",
+        "status": "clean"
+      },
+      "got": {
+        "status": "clean",
+        "diffMinor": "0",
+        "codes": []
+      },
+      "numbersCheckedInExplanation": 7,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "type-mismatch",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "TYPE_MISMATCH"
+        ],
+        "diffMinor": "-40000",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "-40000",
+        "codes": [
+          "TYPE_MISMATCH"
+        ]
+      },
+      "numbersCheckedInExplanation": 12,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "currency-mismatch",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "CURRENCY_MISMATCH"
+        ],
+        "diffMinor": "0",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "0",
+        "codes": [
+          "CURRENCY_MISMATCH"
+        ]
+      },
+      "numbersCheckedInExplanation": 12,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "zero-amount",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "NON_POSITIVE_AMOUNT"
+        ],
+        "diffMinor": "0",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "0",
+        "codes": [
+          "NON_POSITIVE_AMOUNT",
+          "NON_POSITIVE_AMOUNT"
+        ]
+      },
+      "numbersCheckedInExplanation": 14,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "empty-ledger",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [],
+        "diffMinor": "0",
+        "status": "clean"
+      },
+      "got": {
+        "status": "clean",
+        "diffMinor": "0",
+        "codes": []
+      },
+      "numbersCheckedInExplanation": 7,
+      "foreignNumbersInFinalExplanation": []
+    },
+    {
+      "name": "kitchen-sink",
+      "pass": true,
+      "checks": {
+        "status": true,
+        "diffMinor": true,
+        "codes": true,
+        "guardFinalOk": true
+      },
+      "expected": {
+        "codes": [
+          "DUPLICATE_ENTRY",
+          "FEE_DRIFT",
+          "MISSING_IN_ACTUAL",
+          "REFUND_DOUBLE"
+        ],
+        "diffMinor": "135600",
+        "status": "anomalies_found"
+      },
+      "got": {
+        "status": "anomalies_found",
+        "diffMinor": "135600",
+        "codes": [
+          "DUPLICATE_ENTRY",
+          "REFUND_DOUBLE",
+          "FEE_DRIFT",
+          "MISSING_IN_ACTUAL",
+          "UNEXPECTED_IN_ACTUAL"
+        ]
+      },
+      "numbersCheckedInExplanation": 20,
+      "foreignNumbersInFinalExplanation": []
+    }
+  ]
+}

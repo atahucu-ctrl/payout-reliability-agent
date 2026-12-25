@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout Reliability Agent — ledger auditor that cannot invent numbers</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#111}
+  textarea{width:100%;height:220px;font-family:ui-monospace,monospace;font-size:13px}
+  button,select{font-size:15px;padding:.45rem .9rem;margin:.4rem .4rem .4rem 0;cursor:pointer}
+  pre{background:#f4f4f5;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap}
+  .badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:600}
+  .ok{background:#dcfce7}.bad{background:#fee2e2}.warn{background:#fef9c3}
+  table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.3rem .6rem;text-align:left}
+</style>
+</head>
+<body>
+<h1>Payout Reliability Agent</h1>
+<p>Deterministic BigInt ledger auditor = ground truth. The explainer may only
+use numbers from the verdict — a claim guard blocks any invented figure.
+Amounts are integer minor units (cents) as strings; floats are rejected.</p>
+<p id="eval"></p>
+<label>Sample:
+  <select id="sample"></select>
+</label>
+<label><input type="checkbox" id="rogue"> Simulate rogue explainer (invents a number — watch the guard)</label>
+<textarea id="ledger" spellcheck="false"></textarea>
+<br>
+<button id="run">Audit ledger</button>
+<div id="out"></div>
+<script>
+const $ = id => document.getElementById(id);
+let samples = {};
+async function init(){
+  samples = await (await fetch('/api/samples')).json();
+  for (const [k,v] of Object.entries(samples)){
+    const o=document.createElement('option'); o.value=k; o.textContent=v.label; $('sample').appendChild(o);
+  }
+  $('sample').value='messy'; load();
+  const h = await (await fetch('/api/health')).json();
+  if (h.eval) $('eval').innerHTML =
+    `Eval: <b>${h.eval.passed}/${h.eval.dataset_cases}</b> cases passed, ` +
+    `numeric hallucination rate <b>${h.eval.numeric_hallucination_rate}</b> ` +
+    `(${h.eval.numbers_checked} numbers checked) · Future AGI: <b>${h.future_agi.mode}</b>`;
+}
+function load(){ $('ledger').value = JSON.stringify(samples[$('sample').value].ledger, null, 2); }
+$('sample').onchange = load;
+$('run').onclick = async () => {
+  let ledger;
+  try { ledger = JSON.parse($('ledger').value); }
+  catch(e){ $('out').innerHTML = '<p class="badge bad">Invalid JSON: '+e.message+'</p>'; return; }
+  const r = await fetch('/api/audit', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({ledger, explainerMode: $('rogue').checked ? 'rogue' : 'template'})});
+  const d = await r.json();
+  if (!r.ok){ $('out').innerHTML = '<p class="badge bad">'+d.error+'</p>'; return; }
+  const v = d.verdict;
+  const guardBadge = d.guard.hallucination_blocked
+    ? '<span class="badge warn">GUARD: hallucination blocked ('+d.guard.foreignNumbers.join(', ')+') — explanation regenerated</span>'
+    : '<span class="badge ok">GUARD: all '+d.guard.checkedCount+' numbers verified against verdict</span>';
+  const rows = v.anomalies.map(a =>
+    `<tr><td>${a.severity}</td><td>${a.code}</td><td>${a.entryId}</td><td>${a.message}</td></tr>`).join('');
+  $('out').innerHTML = `
+    <p>${guardBadge}</p>
+    <h2>Verdict: ${v.status}</h2>
+    <p>Expected net <b>${v.expectedNetMinor}</b> minor units · Actual net <b>${v.actualNetMinor}</b> ·
+       Diff <b>${v.diffMinor}</b> · Anomalies <b>${v.anomalyCount}</b></p>
+    ${rows ? '<table><tr><th>Severity</th><th>Code</th><th>Entry</th><th>Detail</th></tr>'+rows+'</table>' : '<p>No anomalies.</p>'}
+    <h2>Explanation (guard-verified)</h2><pre></pre>
+    <p>Trace ID: <code>${d.trace_id}</code> · Input SHA-256: <code>${d.input_sha256}</code> ·
+       Future AGI eval: <b>${d.future_agi.mode}</b></p>`;
+  $('out').querySelector('pre').textContent = d.explanation;
+};
+init();
+</script>
+</body>
+</html>
