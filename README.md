@@ -82,6 +82,8 @@ ledger JSON ──> auditor.js ──> verdict (BigInt, exact diff, anomalies)
 | Future AGI `evaluate("faithfulness", output, context)` via official Python SDK | **Adapter ready** (`src/futureagi.js` + `integrations/futureagi_eval.py`); runs automatically when `FI_API_KEY` + `FI_SECRET_KEY` are set, otherwise the pipeline reports `mode: "offline"` and never fails |
 | TraceAI span export | **Documented, not yet wired** |
 
+![Future AGI groundedness eval: Passed, score 1.00](docs/assets/future-agi-groundedness-passed.png)
+
 Enable the real eval:
 
 ```bash
