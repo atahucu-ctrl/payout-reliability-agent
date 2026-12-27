@@ -105,10 +105,15 @@ already uses the same shape (`trace_id`, `spans[]` with name/status/attributes).
 ## Run it (zero dependencies, Node ≥ 18)
 
 ```bash
-npm test        # node --test — 10 tests
+npm test        # node --test — 11 tests
 npm run eval    # eval harness over 16 cases -> eval/eval-results.json
 npm start       # demo at http://localhost:4173  (PORT env to change)
 ```
+
+**Live demo (no login, no API key): https://atahucu-ctrl.github.io/payout-reliability-agent/**
+— the same deterministic code as `src/` runs in your browser (bundle generated
+by `scripts/build-demo.js`, parity-tested against the Node auditor). Deep links:
+`?sample=clean|messy|big&rogue=1`.
 
 Demo: pick a sample ledger (clean / messy / huge-amounts) or paste your own
 JSON, click **Audit ledger**, see verdict + anomalies + guard badge +
@@ -164,15 +169,15 @@ claim about specific competitors. Against the judging rubric
 tracing+evals bonus +10), the wedge is a *measured* hallucination rate (0
 over 199 checked numbers) on a real payments problem, instead of a generic
 chat demo. The public repo and a real Future AGI groundedness run are now
-live. Remaining gaps before submit: hosted interactive demo, ≤3-minute
-video, and TraceAI screenshot.
+live, and the hosted interactive demo is live (link above). Remaining gaps
+before submit: ≤3-minute video and TraceAI screenshot.
 
 ## Submission checklist (Geek Room)
 
 - [x] Track 01 chosen, problem statement drafted (see `SUBMIT-PAYLOAD.md`)
 - [x] Working agent, local demo, tests, eval results, trace sample
 - [x] Public GitHub repo + this README — https://github.com/atahucu-ctrl/payout-reliability-agent
-- [ ] Hosted live demo link — **placeholder**
+- [x] Hosted live demo — https://atahucu-ctrl.github.io/payout-reliability-agent/
 - [ ] Video ≤ 3 min — **placeholder**
 - [x] Future AGI groundedness eval live — Passed, score 1.00, 25 Dec 2026
 - [ ] TraceAI screenshot — **placeholder**
@@ -190,7 +195,9 @@ src/samples.js     demo ledgers
 server.js          zero-dependency demo server (node:http)
 public/index.html  demo UI
 eval/              dataset (16 cases), runner, eval-results.json
-test/              node --test suite (10 tests)
+test/              node --test suite (11 tests)
+docs/index.html    hosted live demo (GitHub Pages, client-side)
+docs/agent.js      browser bundle generated from src/ by scripts/build-demo.js
 integrations/      futureagi_eval.py SDK bridge
 traces/            per-run trace JSON
 ```

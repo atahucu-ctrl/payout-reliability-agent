@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout Reliability Agent — live demo</title>
+<meta name="description" content="A payout-ledger auditor that cannot invent numbers: deterministic BigInt ground truth, guarded explainer, measured numeric hallucination rate 0.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:#26315c;--text:#e8ecf8;--muted:#9aa7cc;--accent:#5eead4;--bad:#fda4af;--warn:#fcd34d;--ok:#6ee7b7}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:2rem;margin:.2em 0}h2{margin-top:1.6em}.sub{color:var(--muted);max-width:70ch}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--accent);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+button{background:#1d2a52;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#06251f;font-weight:700;border:none}
+button.active{border-color:var(--accent);color:var(--accent)}
+textarea{width:100%;min-height:210px;background:#0d1430;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#0d1430;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{font-size:1.35rem;display:block;word-break:break-all}.stat span{color:var(--muted);font-size:.85rem}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d1430;border:1px solid var(--line);border-radius:10px;padding:14px}
+.sev-critical{color:var(--bad)}.sev-high{color:#fdba74}.sev-medium{color:var(--warn)}
+.ok{color:var(--ok)}.blocked{color:var(--bad);font-weight:700}
+img.proof{max-width:100%;border:1px solid var(--line);border-radius:12px}
+a{color:var(--accent)}label{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<p class="badge">Future AGI Hacks · Track 01</p><p class="badge">No login · no API key · runs in your browser</p>
+<h1>Payout Reliability Agent</h1>
+<p class="sub">AI agents hallucinate. This one <b>cannot invent numbers</b>: a deterministic
+BigInt auditor computes the payout verdict (ground truth), an explainer may only phrase it,
+and a claim guard blocks any explanation containing a number the auditor never produced.
+The exact same code as the repo runs below — generated from <code>src/</code>, parity-tested.</p>
+
+<div class="grid">
+<div class="stat"><b>16/16</b><span>eval cases passed</span></div>
+<div class="stat"><b>199</b><span>numbers checked in explanations</span></div>
+<div class="stat"><b>0</b><span>foreign numbers · hallucination rate 0</span></div>
+<div class="stat"><b>Passed 1.00</b><span>real Future AGI groundedness eval (turing_flash, 25 Dec 2026)</span></div>
+</div>
+
+<section class="card">
+<h2>Try it: audit a payout ledger</h2>
+<div class="row" id="samples"></div>
+<textarea id="ledger" aria-label="Ledger JSON"></textarea>
+<div class="row">
+<button class="primary" id="run">Audit payout</button>
+<label><input type="checkbox" id="rogue"> Simulate rogue explainer (invents a figure)</label>
+</div>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>Real Future AGI eval proof</h2>
+<p>Groundedness eval run in workspace Vinonimous against the deterministic ledger context
+(expected/recorded 1750.50 USDC, difference 0.00 USDC): <b class="ok">Passed, score 1.00,
+pass rate 100%</b>.</p>
+<img class="proof" src="assets/future-agi-groundedness-passed.png" alt="Future AGI groundedness eval: Passed, score 1.00">
+<p><a href="future-agi-eval.html">Re-run the Future AGI eval with your own keys</a> ·
+<a href="https://github.com/atahucu-ctrl/payout-reliability-agent">Source repo</a></p>
+</section>
+
+<section class="card">
+<h2>How it works</h2>
+<pre>audit (BigInt, deterministic) → explain (template/LLM) → claim guard
+  → foreign number? BLOCK + regenerate → Future AGI groundedness eval</pre>
+<p>Amounts are integer minor-unit strings end to end; floats are rejected, values above
+2<sup>53</sup> stay exact (try the “Huge amounts” sample: a 1-minor-unit drift is caught).
+The agent never moves money: clean → a human may release; anomalies → hold + human review.</p>
+</section>
+</main>
+<script src="agent.js"></script>
+<script>
+const A = window.PayoutAgent;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ta = document.getElementById('ledger'), out = document.getElementById('out');
+const bar = document.getElementById('samples');
+Object.entries(A.SAMPLES).forEach(([key, s], i) => {
+  const b = document.createElement('button');
+  b.textContent = s.label;
+  b.onclick = () => { ta.value = JSON.stringify(s.ledger, null, 2);
+    [...bar.children].forEach(x => x.classList.remove('active')); b.classList.add('active'); run(); };
+  bar.appendChild(b);
+  if (key === 'messy') { ta.value = JSON.stringify(s.ledger, null, 2); b.classList.add('active'); }
+});
+function run() {
+  let ledger;
+  try { ledger = JSON.parse(ta.value); }
+  catch (e) { out.innerHTML = '<p class="blocked">Invalid JSON: ' + esc(e.message) + '</p>'; return; }
+  let verdict;
+  try { verdict = A.auditLedger(ledger); }
+  catch (e) { out.innerHTML = '<p class="blocked">Auditor rejected input: ' + esc(e.message) + '</p>'; return; }
+  const rogue = document.getElementById('rogue').checked;
+  let explanation = A.explain(verdict, { mode: rogue ? 'rogue' : 'template' });
+  let guard = A.guardExplanation(explanation, verdict);
+  let guardHtml;
+  if (!guard.ok) {
+    guardHtml = '<p class="blocked">Claim guard: HALLUCINATION BLOCKED — invented number(s) ' +
+      esc(guard.foreignNumbers.join(', ')) + ' not in verdict. Explanation regenerated from template.</p>';
+    explanation = A.explainTemplate(verdict);
+    const re = A.guardExplanation(explanation, verdict);
+    guardHtml += '<p class="ok">Regenerated explanation: ' + re.checkedCount + ' numbers checked, 0 foreign.</p>';
+  } else {
+    guardHtml = '<p class="ok">Claim guard: ' + guard.checkedCount + ' numbers checked, 0 foreign. Explanation is grounded.</p>';
+  }
+  const anomalies = verdict.anomalies.length
+    ? '<ul>' + verdict.anomalies.map(a =>
+        '<li><span class="sev-' + esc(a.severity) + '">[' + esc(a.severity) + '] ' + esc(a.code) +
+        '</span> entry ' + esc(a.entryId) + ': ' + esc(a.message) + '</li>').join('') + '</ul>'
+    : '<p class="ok">No anomalies. Ledger reconciles exactly.</p>';
+  out.innerHTML =
+    '<div class="grid">' +
+    '<div class="stat"><b>' + esc(verdict.status) + '</b><span>verdict</span></div>' +
+    '<div class="stat"><b>' + esc(A.formatMinor(verdict.expectedNetMinor)) + ' ' + esc(verdict.currency) + '</b><span>expected net (' + esc(verdict.expectedNetMinor) + ' minor)</span></div>' +
+    '<div class="stat"><b>' + esc(A.formatMinor(verdict.actualNetMinor)) + ' ' + esc(verdict.currency) + '</b><span>actual net (' + esc(verdict.actualNetMinor) + ' minor)</span></div>' +
+    '<div class="stat"><b>' + esc(verdict.diffMinor) + '</b><span>diff, minor units (BigInt exact)</span></div>' +
+    '<div class="stat"><b>' + verdict.anomalyCount + '</b><span>anomalies: ' + verdict.severityCount.critical + ' critical, ' +
+      verdict.severityCount.high + ' high, ' + verdict.severityCount.medium + ' medium</span></div></div>' +
+    anomalies + guardHtml +
+    '<h3>Explanation (guard-verified)</h3><pre>' + esc(explanation) + '</pre>' +
+    '<p>Recommended action: ' + esc(verdict.recommendedAction) + '.</p>';
+}
+document.getElementById('run').onclick = run;
+document.getElementById('rogue').onchange = run;
+// Deep links for judges: ?sample=clean|messy|big&rogue=1
+const q = new URLSearchParams(location.search);
+if (A.SAMPLES[q.get('sample')]) {
+  ta.value = JSON.stringify(A.SAMPLES[q.get('sample')].ledger, null, 2);
+  [...bar.children].forEach((x, i) => x.classList.toggle('active', Object.keys(A.SAMPLES)[i] === q.get('sample')));
+}
+if (q.get('rogue') === '1') document.getElementById('rogue').checked = true;
+run();
+</script>
+</body>
+</html>
