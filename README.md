@@ -170,7 +170,7 @@ tracing+evals bonus +10), the wedge is a *measured* hallucination rate (0
 over 199 checked numbers) on a real payments problem, instead of a generic
 chat demo. The public repo and a real Future AGI groundedness run are now
 live, and the hosted interactive demo is live (link above). Remaining gaps
-before submit: ≤3-minute video and TraceAI screenshot.
+before submit: TraceAI screenshot.
 
 ## Submission checklist (Geek Room)
 
@@ -178,7 +178,7 @@ before submit: ≤3-minute video and TraceAI screenshot.
 - [x] Working agent, local demo, tests, eval results, trace sample
 - [x] Public GitHub repo + this README — https://github.com/atahucu-ctrl/payout-reliability-agent
 - [x] Hosted live demo — https://atahucu-ctrl.github.io/payout-reliability-agent/
-- [ ] Video ≤ 3 min — **placeholder**
+- [x] Video 2:30 (captioned walkthrough) — https://atahucu-ctrl.github.io/payout-reliability-agent/demo-video.mp4
 - [x] Future AGI groundedness eval live — Passed, score 1.00, 25 Dec 2026
 - [ ] TraceAI screenshot — **placeholder**
 - [ ] Submit before 7 Jan 2027, 23:59 IST (do not wait for the last day)

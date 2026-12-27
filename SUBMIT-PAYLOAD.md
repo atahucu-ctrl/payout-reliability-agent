@@ -63,7 +63,7 @@ figure is caught, blocked, and regenerated — demonstrable live in the demo.
 - Repo (publik): https://github.com/atahucu-ctrl/payout-reliability-agent
 - Future AGI eval page: https://atahucu-ctrl.github.io/payout-reliability-agent/future-agi-eval.html
 - Live demo: https://atahucu-ctrl.github.io/payout-reliability-agent/ (no login/key, client-side, deep links ?sample=clean|messy|big&rogue=1)
-- Video (≤3 menit): {{PLACEHOLDER: URL video — belum direkam}}
+- Video 2:30: https://atahucu-ctrl.github.io/payout-reliability-agent/demo-video.mp4 (captioned, no narration; upload YouTube opsional sebelum submit)
 - Slides (opsional): {{PLACEHOLDER: opsional}}
 
 ## Setup (untuk README repo)
@@ -72,7 +72,7 @@ Node ≥ 18, zero dependencies: `npm test`, `npm run eval`, `npm start`.
 ## Checklist sebelum submit
 - [x] Repo publik dibuat + README angka eval terbaru
 - [x] Demo live ter-hosting GitHub Pages (verifikasi URL sesudah push)
-- [ ] Video ≤3 menit: problem → demo messy sample → rogue guard → eval angka
+- [x] Video 2:30: problem → messy sample → rogue guard → BigInt → clean → eval Passed 1.00
 - [x] FI key asli: groundedness eval Passed score 1.00 masuk README
 - [ ] TraceAI screenshot masuk README/demo
 - [ ] Cek ulang jalur submit sampai langkah final, jangan duplikat entry
