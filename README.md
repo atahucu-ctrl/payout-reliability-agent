@@ -1,6 +1,6 @@
 # Payout Reliability Agent
 
-**Future AGI Hacks — Track 01: Real business problems.**
+**Future AGI Hacks — Track 5: Best RL environment** (pivot 28 Dec 2026 after the track announcement; the payout auditor below is the environment's ungameable grader).
 Theme: *"AI agents hallucinate. Build ones that don't."*
 
 A payout-ledger auditor whose numbers **cannot** be hallucinated: a
@@ -105,7 +105,8 @@ already uses the same shape (`trace_id`, `spans[]` with name/status/attributes).
 ## Run it (zero dependencies, Node ≥ 18)
 
 ```bash
-npm test        # node --test — 11 tests
+npm test        # node --test — 21 tests
+npm run rl-eval # RL env discrimination eval -> eval/rl-eval-results.json
 npm run eval    # eval harness over 16 cases -> eval/eval-results.json
 npm start       # demo at http://localhost:4173  (PORT env to change)
 ```
@@ -133,6 +134,41 @@ numbers/floats are rejected so precision can never be lost upstream:
   "actual":   [{"id": "pay-001", "type": "payout", "amountMinor": "125000", "ref": "creator-a"}]
 }
 ```
+
+
+## Track 5 RL environment — payout reconciliation world
+
+`src/rl-env.js` turns the auditor into a training world for agents
+(gym-style `reset(seed, difficulty)` / `step(action)`):
+
+- **Tasks:** seeded ledgers, easy (6 entries, 1 injected anomaly), medium
+  (12 entries, 3 anomalies), hard (24 entries, 5 anomalies, amounts above
+  2^53 minor units). Unseen seeds = unseen ledgers; the observation never
+  contains the ground-truth anomaly list.
+- **Actions:** `flag {entryId, code, deltaMinor}` then
+  `submit {explanation}`.
+- **Reward (0..1, pass bar 0.8):** 0.5·recall + 0.3·precision +
+  0.2·exact-BigInt-delta rate, recomputed by the deterministic auditor.
+  Any invented number in the explanation zeroes the score (claim guard).
+- **Why it cannot be gamed:** ground truth is recomputed from the ledger,
+  float arithmetic cannot produce exact deltas above 2^53, idle agents
+  leave anomalies unflagged, cheating agents trip the guard.
+
+Measured discrimination (`npm run rl-eval`, 50 seeds × 3 difficulties,
+`eval/rl-eval-results.json`):
+
+```
+good       easy/medium/hard  passes 50/50  meanScore 1
+heuristic  easy/medium       passes 50/50  meanScore 1   (no auditor tool)
+heuristic  hard              passes 50/50  meanScore 0.925
+idle       easy/medium/hard  passes 0/50   meanScore 0
+cheat      easy/medium/hard  passes 0/50   meanScore 0
+sloppy     easy/medium/hard  passes 0/50   meanScore 0 / 0.1551 / 0.1445
+```
+
+Try it live: https://atahucu-ctrl.github.io/payout-reliability-agent/?rl=1
+Agent Learning Kit adapter: `integrations/alk_env.py` (see its header for
+the honest integration status).
 
 ## Eval evidence (measured, reproducible)
 
@@ -174,7 +210,7 @@ before submit: TraceAI screenshot.
 
 ## Submission checklist (Geek Room)
 
-- [x] Track 01 chosen, problem statement drafted (see `SUBMIT-PAYLOAD.md`)
+- [x] Track 5 RL environment chosen 28 Dec, problem statement drafted (see `SUBMIT-PAYLOAD.md`)
 - [x] Working agent, local demo, tests, eval results, trace sample
 - [x] Public GitHub repo + this README — https://github.com/atahucu-ctrl/payout-reliability-agent
 - [x] Hosted live demo — https://atahucu-ctrl.github.io/payout-reliability-agent/
@@ -192,10 +228,12 @@ src/guard.js       claim guard: every number in text must exist in verdict
 src/futureagi.js   Future AGI eval adapter (offline-safe)
 src/pipeline.js    audit -> explain -> guard -> eval, trace JSON per run
 src/samples.js     demo ledgers
+src/rl-env.js      Track 5 RL environment: seeded easy/medium/hard ledgers,
+                   gym-style reset/step, BigInt-auditor reward, baseline agents
 server.js          zero-dependency demo server (node:http)
 public/index.html  demo UI
 eval/              dataset (16 cases), runner, eval-results.json
-test/              node --test suite (11 tests)
+test/              node --test suite (21 tests)
 docs/index.html    hosted live demo (GitHub Pages, client-side)
 docs/agent.js      browser bundle generated from src/ by scripts/build-demo.js
 integrations/      futureagi_eval.py SDK bridge

@@ -5,16 +5,19 @@ Semua field di bawah draft siap tempel; yang bertanda `{{PLACEHOLDER}}` belum ad
 dan harus dibuat di langkah terpisah (hosting demo interaktif, video, TraceAI).
 
 ## Track
-Form Geek Room (terverifikasi 23 Des 2026): **AI Reliability & Observability**
-— setara Track 01 Real business problems di participant guide.
+**Track 5: Best RL environment** (pivot diputuskan user 28 Des 2026 sesudah
+pengumuman track Geek Room; dokumen track masih draft 28 Des — overall
+$1.500 / runner-up $1.000 / 5 track × $500, Track 5 wajib RL Environments
+atau Agent Learning Kit). Form final belum disubmit; tunggu track dikunci
+panitia, submit sebelum 7 Jan 2027 23:59 IST jangan hari terakhir.
 
 ## Project name
 Payout Reliability Agent
 
 ## One-liner
-A payout-ledger auditor that cannot invent numbers: deterministic BigInt
-ground truth, a guarded explainer, and a measured numeric hallucination
-rate of 0.
+A payout-reconciliation RL environment whose reward cannot be gamed:
+seeded easy/medium/hard ledgers graded by a deterministic BigInt auditor
+and a claim guard — good agents pass, idle and cheating agents fail.
 
 ## Problem statement (draft)
 Creator platforms, marketplaces, and freelancer networks reconcile payouts
@@ -77,3 +80,19 @@ Node ≥ 18, zero dependencies: `npm test`, `npm run eval`, `npm start`.
 - [ ] TraceAI screenshot masuk README/demo
 - [ ] Cek ulang jalur submit sampai langkah final, jangan duplikat entry
 - [ ] Submit sebelum 7 Jan 2027 23:59 IST (jangan hari terakhir)
+
+## Track 5 RL environment (prototype live 28 Des 2026)
+- `src/rl-env.js`: gym-style reset(seed, difficulty)/step(action); easy
+  6 entries/1 anomaly, medium 12/3, hard 24/5 with amounts >2^53 minor
+  units. Observation never leaks ground truth; unseen seeds = unseen tasks.
+- Reward 0..1 pass bar 0.8 = 0.5 recall + 0.3 precision + 0.2 exact
+  BigInt-delta rate; invented number in explanation zeroes the score.
+- Measured (`npm run rl-eval`, 50 seeds x 3 difficulties): good agent
+  50/50 passes meanScore 1 every difficulty; heuristic agent (no auditor
+  tool) 50/50, hard meanScore 0.925; idle 0/50 score 0; cheat 0/50
+  score 0; sloppy flag-everything 0/50 (0 / 0.1551 / 0.1445).
+- Live demo RL card: https://atahucu-ctrl.github.io/payout-reliability-agent/?rl=1
+- Tests 21/21 (`npm test`), termasuk diskriminasi agent + determinisme seed.
+- Agent Learning Kit adapter `integrations/alk_env.py` — status jujur di
+  header file; jangan klaim integrasi hosted sebelum terbukti.
+- Disclosure: repo pertama 25 Des 2026, semua dibangun sesudah 15 Des.

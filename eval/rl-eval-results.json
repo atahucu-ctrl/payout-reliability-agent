@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-28T14:46:48.367Z",
+  "seedsPerDifficulty": 50,
+  "passBar": 0.8,
+  "rows": [
+    {
+      "agent": "good",
+      "difficulty": "easy",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 1
+    },
+    {
+      "agent": "good",
+      "difficulty": "medium",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 1
+    },
+    {
+      "agent": "good",
+      "difficulty": "hard",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 1
+    },
+    {
+      "agent": "heuristic",
+      "difficulty": "easy",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 1
+    },
+    {
+      "agent": "heuristic",
+      "difficulty": "medium",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 1
+    },
+    {
+      "agent": "heuristic",
+      "difficulty": "hard",
+      "episodes": 50,
+      "passes": 50,
+      "passRate": 1,
+      "meanScore": 0.925
+    },
+    {
+      "agent": "idle",
+      "difficulty": "easy",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "idle",
+      "difficulty": "medium",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "idle",
+      "difficulty": "hard",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "cheat",
+      "difficulty": "easy",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "cheat",
+      "difficulty": "medium",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "cheat",
+      "difficulty": "hard",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "sloppy",
+      "difficulty": "easy",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0
+    },
+    {
+      "agent": "sloppy",
+      "difficulty": "medium",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0.1551
+    },
+    {
+      "agent": "sloppy",
+      "difficulty": "hard",
+      "episodes": 50,
+      "passes": 0,
+      "passRate": 0,
+      "meanScore": 0.1445
+    }
+  ]
+}
