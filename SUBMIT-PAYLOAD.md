@@ -93,6 +93,8 @@ Node ≥ 18, zero dependencies: `npm test`, `npm run eval`, `npm start`.
   score 0; sloppy flag-everything 0/50 (0 / 0.1551 / 0.1445).
 - Live demo RL card: https://atahucu-ctrl.github.io/payout-reliability-agent/?rl=1
 - Tests 21/21 (`npm test`), termasuk diskriminasi agent + determinisme seed.
-- Agent Learning Kit adapter `integrations/alk_env.py` — status jujur di
-  header file; jangan klaim integrasi hosted sebelum terbukti.
+- Agent Learning Kit terbukti lokal 28 Des 2026: pip agent-learning-kit
+  0.3.9, `agent-learn doctor: passed`, adapter `integrations/alk_env.py`
+  menjalankan episode hard (idle reward 0). Hosted RL Environments
+  dashboard run belum diklaim.
 - Disclosure: repo pertama 25 Des 2026, semua dibangun sesudah 15 Des.

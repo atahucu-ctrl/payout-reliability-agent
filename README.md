@@ -167,8 +167,10 @@ sloppy     easy/medium/hard  passes 0/50   meanScore 0 / 0.1551 / 0.1445
 ```
 
 Try it live: https://atahucu-ctrl.github.io/payout-reliability-agent/?rl=1
-Agent Learning Kit adapter: `integrations/alk_env.py` (see its header for
-the honest integration status).
+Agent Learning Kit: `pip install agent-learning-kit==0.3.9`, then
+`python integrations/alk_env.py` — verified locally 28 Dec 2026
+(`agent-learn doctor: passed`, `fi.alk` importable, hard episode runs,
+idle agent reward 0). Hosted RL Environments dashboard run not yet claimed.
 
 ## Eval evidence (measured, reproducible)
 
